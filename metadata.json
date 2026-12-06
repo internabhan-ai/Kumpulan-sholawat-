@@ -1,0 +1,6 @@
+{
+  "name": "Majelis Syair",
+  "description": "Aplikasi Majelis Islami untuk membaca kumpulan Maulid, Surah, Doa, serta lampiran PDF dan gambar dengan Mode Siang & Malam serta manajemen Admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

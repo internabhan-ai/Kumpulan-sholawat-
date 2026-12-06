@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Majelis Syair</string>
+    <string name="greeting_assalamualaikum">Assalamu\'alaikum</string>
+    <string name="welcome_subtitle">Selamat datang di majelis dzikir &amp; sholawat</string>
+    <string name="menu_maulid_title">Kumpulan Maulid</string>
+    <string name="menu_maulid_desc">Maulid Diba\'i, Simtudduror, Syarafil Anam, &amp; Sholawat</string>
+    <string name="menu_surah_doa_title">Kumpulan Surah &amp; Doa</string>
+    <string name="menu_surah_doa_desc">Yasin, Al-Waqi\'ah, Al-Mulk, Qasidah Burdah &amp; Do\'a</string>
+    <string name="admin_mode_active">Mode Admin Aktif</string>
+    <string name="admin_logout">Logout</string>
+    <string name="admin_login_title">Login Admin</string>
+    <string name="search_placeholder">Cari judul atau isi bacaan...</string>
+    <string name="cd_toggle_theme">Ubah Mode Siang atau Malam</string>
+    <string name="cd_admin_login">Buka Login Admin</string>
+    <string name="cd_navigate_back">Kembali</string>
+    <string name="cd_add_item">Tambah Bacaan Baru</string>
+    <string name="cd_edit_item">Edit Bacaan</string>
+    <string name="cd_delete_item">Hapus Bacaan</string>
+    <string name="cd_increase_font">Perbesar Ukuran Huruf</string>
+    <string name="cd_decrease_font">Perkecil Ukuran Huruf</string>
+</resources>

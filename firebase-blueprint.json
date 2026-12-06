@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "MajelisConfig": {
+      "title": "MajelisConfig",
+      "description": "Global configuration for the Majelis name and subtitle displayed on the home screen.",
+      "type": "object",
+      "properties": {
+        "majelisName": {
+          "type": "string",
+          "description": "Display name of the Islamic Majelis."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Subtitle or motto shown under the Majelis name."
+        },
+        "lastWriteId": {
+          "type": "string",
+          "description": "Ephemeral batch write ID referencing admin_writes for authorization verification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["majelisName", "subtitle", "createdAt", "updatedAt"]
+    },
+    "BacaanItem": {
+      "title": "BacaanItem",
+      "description": "A Maulid, Surah, or Doa reading item with Arabic, Latin, translation text, and optional PDF/image attachment.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["maulid", "surah_doa"],
+          "description": "Category distinguishing Kumpulan Maulid from Kumpulan Surah & Doa."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the Maulid, Surah, or Doa."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Optional subtitle or author attribution."
+        },
+        "orderIndex": {
+          "type": "integer",
+          "description": "Sort order in the table of contents."
+        },
+        "arabicText": {
+          "type": "string",
+          "description": "Arabic script reading text."
+        },
+        "latinText": {
+          "type": "string",
+          "description": "Latin transliteration reading text."
+        },
+        "translationText": {
+          "type": "string",
+          "description": "Indonesian translation reading text."
+        },
+        "attachmentUrl": {
+          "type": "string",
+          "description": "Optional HTTPS URL to an attached PDF or image file."
+        },
+        "attachmentType": {
+          "type": "string",
+          "enum": ["", "pdf", "image"],
+          "description": "Attachment MIME category."
+        },
+        "attachmentName": {
+          "type": "string",
+          "description": "Display filename of the attached document or image."
+        },
+        "pendingDelete": {
+          "type": "boolean",
+          "description": "Transient flag set inside an authorized admin write batch before deleting."
+        },
+        "lastWriteId": {
+          "type": "string",
+          "description": "Ephemeral batch write ID referencing admin_writes for authorization verification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["category", "title", "orderIndex", "arabicText", "latinText", "translationText", "createdAt", "updatedAt"]
+    },
+    "AdminConfig": {
+      "title": "AdminConfig",
+      "description": "Private admin credential hash configuration, unreadable by regular users.",
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "description": "Admin username."
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "SHA-256 digest of salted admin credentials."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["username", "passwordHash", "createdAt"]
+    },
+    "AdminWriteGate": {
+      "title": "AdminWriteGate",
+      "description": "Write-only ephemeral token proof written in the same batch as admin mutations.",
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "Salted credential hash matching AdminConfig.passwordHash."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["token", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/majelis_config/{configId}": {
+      "schema": { "$ref": "#/entities/MajelisConfig" },
+      "description": "Singleton Majelis settings document at /majelis_config/settings."
+    },
+    "/bacaan/{itemId}": {
+      "schema": { "$ref": "#/entities/BacaanItem" },
+      "description": "Collection of Maulid and Surah/Doa items readable by all jamaah and writable by admin."
+    },
+    "/admin_config/{docId}": {
+      "schema": { "$ref": "#/entities/AdminConfig" },
+      "description": "Restricted admin credential configuration at /admin_config/credentials."
+    },
+    "/admin_writes/{writeId}": {
+      "schema": { "$ref": "#/entities/AdminWriteGate" },
+      "description": "Write-only authorization proof documents checked via getAfter()."
+    }
+  }
+}
